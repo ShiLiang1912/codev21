@@ -1,0 +1,545 @@
+`timescale 1ns /1ns
+`include"Four_step_NTT_parameter.vh"
+
+/*
+
+Date     : 2023/07/11
+Author   : XY
+Function : 验证64点NTT的功能
+
+功能初步测试正确    
+
+	
+*/
+
+module TB_P32_DIF_NTT();
+
+
+// 上支输入 a1,b1,a2,b2
+reg  clk                 ;
+reg  rstn                ;
+reg  enable            ;
+reg  [`DW-1:0] a_in_S1_1 ; // 上支输入 
+reg  [`DW-1:0] b_in_S1_1 ;
+reg  [`DW-1:0] a_in_S1_2 ;
+reg  [`DW-1:0] b_in_S1_2 ;
+reg  [`DW-1:0] a_in_S1_3 ;
+reg  [`DW-1:0] b_in_S1_3 ;
+reg  [`DW-1:0] a_in_S1_4 ;
+reg  [`DW-1:0] b_in_S1_4 ;
+reg  [`DW-1:0] a_in_S1_5 ;
+reg  [`DW-1:0] b_in_S1_5 ;
+reg  [`DW-1:0] a_in_S1_6 ;
+reg  [`DW-1:0] b_in_S1_6 ;
+reg  [`DW-1:0] a_in_S1_7 ;
+reg  [`DW-1:0] b_in_S1_7 ;
+reg  [`DW-1:0] a_in_S1_8 ;
+reg  [`DW-1:0] b_in_S1_8 ;
+reg  [`DW-1:0] a_in_S1_9 ;
+reg  [`DW-1:0] b_in_S1_9 ;
+reg  [`DW-1:0] a_in_S1_10;
+reg  [`DW-1:0] b_in_S1_10;
+reg  [`DW-1:0] a_in_S1_11;
+reg  [`DW-1:0] b_in_S1_11;
+reg  [`DW-1:0] a_in_S1_12;
+reg  [`DW-1:0] b_in_S1_12;
+reg  [`DW-1:0] a_in_S1_13;
+reg  [`DW-1:0] b_in_S1_13;
+reg  [`DW-1:0] a_in_S1_14;
+reg  [`DW-1:0] b_in_S1_14;
+reg  [`DW-1:0] a_in_S1_15;
+reg  [`DW-1:0] b_in_S1_15;
+reg  [`DW-1:0] a_in_S1_16;
+reg  [`DW-1:0] b_in_S1_16;
+
+
+
+
+
+
+// 下支输出先排完a，再排b
+wire [`DW-1:0] a_out_S5_1  ;
+wire [`DW-1:0] a_out_S5_2  ;
+wire [`DW-1:0] a_out_S5_3  ;
+wire [`DW-1:0] a_out_S5_4  ;
+wire [`DW-1:0] a_out_S5_5  ;
+wire [`DW-1:0] a_out_S5_6  ;
+wire [`DW-1:0] a_out_S5_7  ;
+wire [`DW-1:0] a_out_S5_8  ;
+wire [`DW-1:0] a_out_S5_9  ;
+wire [`DW-1:0] a_out_S5_10 ;
+wire [`DW-1:0] a_out_S5_11 ;
+wire [`DW-1:0] a_out_S5_12 ;
+wire [`DW-1:0] a_out_S5_13 ;
+wire [`DW-1:0] a_out_S5_14 ;
+wire [`DW-1:0] a_out_S5_15 ;
+wire [`DW-1:0] a_out_S5_16 ;
+
+
+
+wire [`DW-1:0] b_out_S5_1  ;
+wire [`DW-1:0] b_out_S5_2  ;
+wire [`DW-1:0] b_out_S5_3  ;
+wire [`DW-1:0] b_out_S5_4  ;
+wire [`DW-1:0] b_out_S5_5  ;
+wire [`DW-1:0] b_out_S5_6  ;
+wire [`DW-1:0] b_out_S5_7  ;
+wire [`DW-1:0] b_out_S5_8  ;
+wire [`DW-1:0] b_out_S5_9  ;
+wire [`DW-1:0] b_out_S5_10 ;
+wire [`DW-1:0] b_out_S5_11 ;
+wire [`DW-1:0] b_out_S5_12 ;
+wire [`DW-1:0] b_out_S5_13 ;
+wire [`DW-1:0] b_out_S5_14 ;
+wire [`DW-1:0] b_out_S5_15 ;
+wire [`DW-1:0] b_out_S5_16 ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 周期为10ns
+always #5 clk = ~clk;
+
+
+initial
+begin
+clk          = 1'b1   ;
+rstn         = 1'b0   ;
+enable    =1'b0;
+a_in_S1_1    = 9'd0  ;
+b_in_S1_1    = 9'd0  ;
+a_in_S1_2    = 9'd0  ;
+b_in_S1_2    = 9'd0  ;
+a_in_S1_3    = 9'd0  ;
+b_in_S1_3    = 9'd0  ;
+a_in_S1_4    = 9'd0  ;
+b_in_S1_4    = 9'd0  ;
+a_in_S1_5    = 9'd0  ;
+b_in_S1_5    = 9'd0  ;
+a_in_S1_6    = 9'd0  ;
+b_in_S1_6    = 9'd0  ;
+a_in_S1_7    = 9'd0  ;
+b_in_S1_7    = 9'd0  ;
+a_in_S1_8    = 9'd0  ;
+b_in_S1_8    = 9'd0  ;
+a_in_S1_9    = 9'd0  ;
+b_in_S1_9    = 9'd0  ;
+a_in_S1_10   = 9'd0  ;
+b_in_S1_10   = 9'd0  ;
+a_in_S1_11   = 9'd0  ;
+b_in_S1_11   = 9'd0  ;
+a_in_S1_12   = 9'd0  ;
+b_in_S1_12   = 9'd0  ;
+a_in_S1_13   = 9'd0  ;
+b_in_S1_13   = 9'd0  ;
+a_in_S1_14   = 9'd0  ;
+b_in_S1_14   = 9'd0  ;
+a_in_S1_15   = 9'd0  ;
+b_in_S1_15   = 9'd0  ;
+a_in_S1_16   = 9'd0  ;
+b_in_S1_16   = 9'd0  ;
+
+
+#15
+rstn         = 1'd1   ;
+//#1
+//enable=1'b1;
+#5
+
+
+a_in_S1_1    = 9'd0   ;
+a_in_S1_2    = 9'd1   ;
+a_in_S1_3    = 9'd2   ;
+a_in_S1_4    = 9'd3   ;
+a_in_S1_5    = 9'd4   ;
+a_in_S1_6    = 9'd5   ;
+a_in_S1_7    = 9'd6   ;
+a_in_S1_8    = 9'd7   ;
+a_in_S1_9    = 9'd8   ;
+a_in_S1_10   = 9'd9   ;
+a_in_S1_11   = 9'd10  ;
+a_in_S1_12   = 9'd11  ;
+a_in_S1_13   = 9'd12  ;
+a_in_S1_14   = 9'd13  ;
+a_in_S1_15   = 9'd14  ;
+a_in_S1_16   = 9'd15  ;
+
+
+
+
+
+b_in_S1_1   = 9'd16   ;
+b_in_S1_2   = 9'd17   ;
+b_in_S1_3   = 9'd18  ;
+b_in_S1_4   = 9'd19  ;
+b_in_S1_5   = 9'd20   ;
+b_in_S1_6   = 9'd21   ;
+b_in_S1_7   = 9'd22   ;
+b_in_S1_8   = 9'd23  ;
+b_in_S1_9   = 9'd24  ;
+b_in_S1_10  = 9'd25  ;
+b_in_S1_11  = 9'd26  ;
+b_in_S1_12  = 9'd27  ;
+b_in_S1_13  = 9'd28  ;
+b_in_S1_14  = 9'd29  ;
+b_in_S1_15  = 9'd30  ;
+b_in_S1_16  = 9'd31  ;
+
+
+#1
+enable=1'b1;
+
+//a_in_S1_1    = 17'd0;
+//b_in_S1_1    = 17'd32 ;
+//a_in_S1_2    = 17'd16 ;
+//b_in_S1_2    = 17'd48 ;
+//a_in_S1_3    = 17'd8 ;
+//b_in_S1_3    = 17'd40;
+//a_in_S1_4    = 17'd24 ;
+//b_in_S1_4    = 17'd56;
+//a_in_S1_5    = 17'd4;
+//b_in_S1_5    = 17'd36 ;
+//a_in_S1_6    = 17'd20;
+//b_in_S1_6    = 17'd52;
+//a_in_S1_7    = 17'd12;
+//b_in_S1_7    = 17'd44;
+//a_in_S1_8    = 17'd28;
+//b_in_S1_8    = 17'd60 ;
+//a_in_S1_9    = 17'd2;
+//b_in_S1_9    = 17'd34;
+//a_in_S1_10   = 17'd18;
+//b_in_S1_10   = 17'd50;
+//a_in_S1_11   = 17'd10;
+//b_in_S1_11   = 17'd42;
+//a_in_S1_12   = 17'd26;
+//b_in_S1_12   = 17'd58;
+//a_in_S1_13   = 17'd6 ;
+//b_in_S1_13   = 17'd38 ;
+//a_in_S1_14   = 17'd22;
+//b_in_S1_14   = 17'd54 ;
+//a_in_S1_15   = 17'd14 ;
+//b_in_S1_15   = 17'd46;
+//a_in_S1_16   = 17'd30;
+//b_in_S1_16   = 17'd62 ;
+//a_in_S1_17   = 17'd1;
+//b_in_S1_17   = 17'd33 ;
+//a_in_S1_18   = 17'd17;
+//b_in_S1_18   = 17'd49;
+//a_in_S1_19   = 17'd9;
+//b_in_S1_19   = 17'd41;
+//a_in_S1_20   = 17'd25 ;
+//b_in_S1_20   = 17'd57 ;
+//a_in_S1_21   = 17'd5;
+//b_in_S1_21   = 17'd37 ;
+//a_in_S1_22   = 17'd21 ;
+//b_in_S1_22   = 17'd53;
+//a_in_S1_23   = 17'd13;
+//b_in_S1_23   = 17'd45 ;
+//a_in_S1_24   = 17'd29 ;
+//b_in_S1_24   = 17'd61 ;
+//a_in_S1_25   = 17'd3;
+//b_in_S1_25   = 17'd35 ;
+//a_in_S1_26   = 17'd19;
+//b_in_S1_26   = 17'd51;
+//a_in_S1_27   = 17'd11 ;
+//b_in_S1_27   = 17'd43;
+//a_in_S1_28   = 17'd27;
+//b_in_S1_28   = 17'd59;
+//a_in_S1_29   = 17'd7 ;
+//b_in_S1_29   = 17'd39;
+//a_in_S1_30   = 17'd23;
+//b_in_S1_30   = 17'd55 ;
+//a_in_S1_31   = 17'd15;
+//b_in_S1_31   = 17'd47;
+//a_in_S1_32   = 17'd31;
+//b_in_S1_32   = 17'd63;
+
+
+#100
+
+//a_in_S1_1    = 17'd0;
+//b_in_S1_1    = 17'd32768;
+//a_in_S1_2    = 17'd16384;
+//b_in_S1_2    = 17'd49152;
+//a_in_S1_3    = 17'd8192;
+//b_in_S1_3    = 17'd40960;
+//a_in_S1_4    = 17'd24576;
+//b_in_S1_4    = 17'd57344;
+//a_in_S1_5    = 17'd4096;
+//b_in_S1_5    = 17'd36864;
+//a_in_S1_6    = 17'd20480;
+//b_in_S1_6    = 17'd53248;
+//a_in_S1_7    = 17'd12288;
+//b_in_S1_7    = 17'd45056;
+//a_in_S1_8    = 17'd28672;
+//b_in_S1_8    = 17'd61440;
+//a_in_S1_9    = 17'd2048;
+//b_in_S1_9    = 17'd34816;
+//a_in_S1_10   = 17'd18432;
+//b_in_S1_10   = 17'd51200;
+//a_in_S1_11   = 17'd10240;
+//b_in_S1_11   = 17'd43008;
+//a_in_S1_12   = 17'd26624;
+//b_in_S1_12   = 17'd59392;
+//a_in_S1_13   = 17'd6144;
+//b_in_S1_13   = 17'd38912;
+//a_in_S1_14   = 17'd22528;
+//b_in_S1_14   = 17'd55296;
+//a_in_S1_15   = 17'd14336;
+//b_in_S1_15   = 17'd47104;
+//a_in_S1_16   = 17'd30720;
+//b_in_S1_16   = 17'd63488;
+//a_in_S1_17   = 17'd1024;
+//b_in_S1_17   = 17'd33792;
+//a_in_S1_18   = 17'd17408;
+//b_in_S1_18   = 17'd50176;
+//a_in_S1_19   = 17'd9216;
+//b_in_S1_19   = 17'd41984;
+//a_in_S1_20   = 17'd25600;
+//b_in_S1_20   = 17'd58368;
+//a_in_S1_21   = 17'd5120;
+//b_in_S1_21   = 17'd37888;
+//a_in_S1_22   = 17'd21504;
+//b_in_S1_22   = 17'd54272;
+//a_in_S1_23   = 17'd13312;
+//b_in_S1_23   = 17'd46080;
+//a_in_S1_24   = 17'd29696;
+//b_in_S1_24   = 17'd62464;
+//a_in_S1_25   = 17'd3072;
+//b_in_S1_25   = 17'd35840;
+//a_in_S1_26   = 17'd19456;
+//b_in_S1_26   = 17'd52224;
+//a_in_S1_27   = 17'd11264;
+//b_in_S1_27   = 17'd44032;
+//a_in_S1_28   = 17'd27648;
+//b_in_S1_28   = 17'd60416;
+//a_in_S1_29   = 17'd7168;
+//b_in_S1_29   = 17'd39936;
+//a_in_S1_30   = 17'd23552;
+//b_in_S1_30   = 17'd56320;
+//a_in_S1_31   = 17'd15360;
+//b_in_S1_31   = 17'd48128;
+//a_in_S1_32   = 17'd31744;
+//b_in_S1_32   = 17'd64512;
+
+#400
+a_in_S1_1    = 17'd156;
+b_in_S1_1    = 17'd9 ;
+a_in_S1_2    = 17'd36 ;
+b_in_S1_2    = 17'd55 ;
+a_in_S1_3    = 17'd31 ;
+b_in_S1_3    = 17'd250;
+a_in_S1_4    = 17'd90 ;
+b_in_S1_4    = 17'd214;
+a_in_S1_5    = 17'd247;
+b_in_S1_5    = 17'd94 ;
+a_in_S1_6    = 17'd0 ;
+b_in_S1_6    = 17'd240;
+a_in_S1_7    = 17'd168;
+b_in_S1_7    = 17'd128;
+a_in_S1_8    = 17'd151;
+b_in_S1_8    = 17'd54 ;
+a_in_S1_9    = 17'd251;
+b_in_S1_9    = 17'd224;
+a_in_S1_10   = 17'd117;
+b_in_S1_10   = 17'd230;
+a_in_S1_11   = 17'd193;
+b_in_S1_11   = 17'd103;
+a_in_S1_12   = 17'd100;
+b_in_S1_12   = 17'd109;
+a_in_S1_13   = 17'd70 ;
+b_in_S1_13   = 17'd47 ;
+a_in_S1_14   = 17'd118;
+b_in_S1_14   = 17'd20 ;
+a_in_S1_15   = 17'd16 ;
+b_in_S1_15   = 17'd192;
+a_in_S1_16   = 17'd201;
+b_in_S1_16   = 17'd28 ;
+
+#400
+
+$finish;
+
+
+end
+
+
+
+P32_DIF_NTT P32_DIF_NTT(
+.clk          (clk          ),
+.rstn         (rstn         ),
+.enable     (enable    ),
+.a_in_S1_1    (a_in_S1_1    ), // 上支输入 
+.a_in_S1_2    (a_in_S1_2    ),
+.a_in_S1_3    (a_in_S1_3    ),
+.a_in_S1_4    (a_in_S1_4    ),
+.a_in_S1_5    (a_in_S1_5    ),
+.a_in_S1_6    (a_in_S1_6    ),
+.a_in_S1_7    (a_in_S1_7    ),
+.a_in_S1_8    (a_in_S1_8    ),
+.a_in_S1_9    (a_in_S1_9    ),
+.a_in_S1_10   (a_in_S1_10   ),
+.a_in_S1_11   (a_in_S1_11   ),
+.a_in_S1_12   (a_in_S1_12   ),
+.a_in_S1_13   (a_in_S1_13   ),
+.a_in_S1_14   (a_in_S1_14   ),
+.a_in_S1_15   (a_in_S1_15   ),
+.a_in_S1_16   (a_in_S1_16   ),
+
+.b_in_S1_1    (b_in_S1_1    ), // 下支输入 
+.b_in_S1_2    (b_in_S1_2    ),
+.b_in_S1_3    (b_in_S1_3    ),
+.b_in_S1_4    (b_in_S1_4    ),
+.b_in_S1_5    (b_in_S1_5    ),
+.b_in_S1_6    (b_in_S1_6    ),
+.b_in_S1_7    (b_in_S1_7    ),
+.b_in_S1_8    (b_in_S1_8    ),
+.b_in_S1_9    (b_in_S1_9    ),
+.b_in_S1_10   (b_in_S1_10   ),
+.b_in_S1_11   (b_in_S1_11   ),
+.b_in_S1_12   (b_in_S1_12   ),
+.b_in_S1_13   (b_in_S1_13   ),
+.b_in_S1_14   (b_in_S1_14   ),
+.b_in_S1_15   (b_in_S1_15   ),
+.b_in_S1_16   (b_in_S1_16   ),
+
+.a_out_S5_1   (a_out_S5_1   ), // 上支输出
+.a_out_S5_2   (a_out_S5_2   ),
+.a_out_S5_3   (a_out_S5_3   ),
+.a_out_S5_4   (a_out_S5_4   ),
+.a_out_S5_5   (a_out_S5_5   ),
+.a_out_S5_6   (a_out_S5_6   ),
+.a_out_S5_7   (a_out_S5_7   ),
+.a_out_S5_8   (a_out_S5_8   ),
+.a_out_S5_9   (a_out_S5_9   ),
+.a_out_S5_10  (a_out_S5_10  ),
+.a_out_S5_11  (a_out_S5_11  ),
+.a_out_S5_12  (a_out_S5_12  ),
+.a_out_S5_13  (a_out_S5_13  ),
+.a_out_S5_14  (a_out_S5_14  ),
+.a_out_S5_15  (a_out_S5_15  ),
+.a_out_S5_16  (a_out_S5_16  ),
+
+.b_out_S5_1   (b_out_S5_1   ),
+.b_out_S5_2   (b_out_S5_2   ),
+.b_out_S5_3   (b_out_S5_3   ),
+.b_out_S5_4   (b_out_S5_4   ),
+.b_out_S5_5   (b_out_S5_5   ),
+.b_out_S5_6   (b_out_S5_6   ),
+.b_out_S5_7   (b_out_S5_7   ),
+.b_out_S5_8   (b_out_S5_8   ),
+.b_out_S5_9   (b_out_S5_9   ),
+.b_out_S5_10  (b_out_S5_10  ),
+.b_out_S5_11  (b_out_S5_11  ),
+.b_out_S5_12  (b_out_S5_12  ),
+.b_out_S5_13  (b_out_S5_13  ),
+.b_out_S5_14  (b_out_S5_14  ),
+.b_out_S5_15  (b_out_S5_15  ),
+.b_out_S5_16  (b_out_S5_16  ),
+
+.step_done       (step_done),
+.step_done_backup(step_done_backup)
+
+
+
+);
+
+
+
+/*
+67   x
+205
+15
+198
+22   x
+246
+5
+179
+189  x
+188
+9    
+70   
+178  x
+213  
+235
+118 
+117  x
+205  
+108  
+135  
+23   x
+15  
+73   
+202  
+235  x
+120 
+80
+36 
+64    x
+96   
+86   
+248  
+107   x
+150
+29
+173
+157   x
+167   
+152   
+160
+83    x
+224
+162
+251
+239   x
+123
+51
+200
+205   x
+186
+144
+229
+44     x
+23
+119
+139
+71     x
+85
+162
+144
+239    x
+87
+11
+146
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+endmodule
+
+
